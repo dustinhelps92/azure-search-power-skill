@@ -2,13 +2,12 @@
   <PropertyGroup>
     <TargetFramework>netcoreapp2.1</TargetFramework>
     <AzureFunctionsVersion>v2</AzureFunctionsVersion>
-    <RootNamespace>AzureCognitiveSearch.PowerSkills.Text.CustomEntitySearch</RootNamespace>
+    <RootNamespace>AzureCognitiveSearch.PowerSkills.Vision.SplitImage</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="words.csv" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Sdk.Functions" Version="1.0.29" />
+    <PackageReference Include="Microsoft.NET.Sdk.Functions" Version="1.0.28" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="1.0.0-beta0007" />
+    <PackageReference Include="TiffLibrary.ImageSharpAdapter" Version="0.5.134-beta" />
   </ItemGroup>
   <ItemGroup>
     <None Update="host.json">
@@ -20,16 +19,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="words.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\..\Common\Common.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="words.csv">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
   </ItemGroup>
 </Project>

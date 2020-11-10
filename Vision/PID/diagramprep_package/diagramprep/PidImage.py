@@ -1,4 +1,5 @@
 from .DiagramCircle import DiagramCircle
+from .ImageBase import ImageBase
 from typing import List
 from PIL import Image
 from io import BytesIO
@@ -8,12 +9,14 @@ import base64
 import numpy as np
 import logging 
 
-class PidImage():
+class PidImage(ImageBase):
     
-    circles: List[DiagramCircle] = []
-    image: [] = []
-
-    def __init__(self,image_bytes_str: str,encoding:str='utf-8'):
+    diagramCircles: List[DiagramCircle] = []
+    
+    def __init__(self,image: []):
+        self.image = image
+#'utf-8'
+    def __init__(self,image_bytes_str: str,encoding:str):
 
         start_time = time.time()   
         image_string_b = image_bytes_str.encode(encoding)       
@@ -24,6 +27,21 @@ class PidImage():
         open_cv_image = np.array(pil_image)	        
         self.image = open_cv_image[:, :, ::-1].copy() 
         logging.info("Image Read--- %s seconds ---" % (time.time() - start_time)) 
+
+    
+
+    def createCircles(self,circles:[],buffer:int=0, size:int=110,resize:bool=True):
+        
+        for c1 in circles[0, :]:           
+            dc = DiagramCircle(c1[2]+buffer,c1[0],c1[1])
+            dc.image = self.image[dc.y:dc.y2, dc.x:dc.x2]
+            if resize == True:
+                dc.h_ratio = size/dc.image.shape[0]
+                dc.w_ratio = size/dc.image.shape[1]
+                dc.image = cv2.resize(dc.image,(int(dc.image.shape[1] * dc.w_ratio),int(dc.image.shape[0] * dc.h_ratio)))
+
+            self.diagramCircles.append(dc)
+    
 
     #@property
     #def circles(self) -> List[DiagramCircle]:
